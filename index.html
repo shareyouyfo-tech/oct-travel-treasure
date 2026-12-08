@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI CLUB ｜ 10月智慧旅遊家・攻略尋寶大挑戰（投票應援特別版）</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Noto Sans TC', 'Microsoft JhengHei', sans-serif;
+      background: linear-gradient(155deg, #115e59 0%, #0d9488 42%, #5eead4 78%, #ffedd5 100%);
+      min-height: 100vh;
+      color: #0f172a;
+    }
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(20px);
+      border: 1.5px solid rgba(255, 255, 255, 0.92);
+      box-shadow: 0 25px 50px -12px rgba(15, 118, 110, 0.35);
+    }
+    .choice-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .choice-card:hover:not(:disabled) {
+      transform: translateY(-2px);
+      border-color: #0d9488;
+      background-color: #f0fdfa;
+    }
+    .stamp-dot.collected {
+      background: linear-gradient(135deg, #0d9488, #f97316);
+      color: #ffffff;
+      border-color: #0d9488;
+      transform: scale(1.05);
+    }
+    .tab-btn.active {
+      background: linear-gradient(90deg, #0f766e, #0d9488);
+      color: #ffffff;
+      border-color: transparent;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body class="flex items-center justify-center p-3 sm:p-6">
+
+  <main class="w-full max-w-2xl mx-auto glass-panel rounded-3xl overflow-hidden relative my-3">
+    <!-- 頂部 10月主題 Banner 視覺（完整比例不裁切） -->
+    <div class="w-full overflow-hidden border-b border-teal-100 bg-teal-50">
+      <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj4NObnZDGmv7H7tol6W6P_d1smo4sjGEmhHUDd7SclnlaGe-wUMGJWKuqdDoDnEQnjfomYWG3ULnMGplmBEhsfwP55JEdT-35vkH3LEr7iD0-dGuTEMebMZF5ea-rhYuGh85lRzYDLYVDAua-QG3VGyYnXZ4dvUVuPzA3c26vbdWAADPJwwyWrfCj9ILk/s1600/LMS%E7%8F%AD%E7%B4%9A%E5%9C%96%E7%89%87_10%E6%9C%88%20v2%20EDM%E7%94%A8%2016%E6%AF%949%20JPG%E6%AA%94.jpg" alt="10月 AI 智慧旅遊家" class="w-full h-auto block" />
+    </div>
+
+    <div class="p-5 sm:p-7 space-y-5 relative z-10">
+
+      <!-- Header -->
+      <header class="text-center">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-teal-100 text-teal-900 border border-teal-300 mb-2">
+          <span>🧭</span> AI Club ‧ 10月成果大選互動尋寶
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-slate-900">
+          智慧旅遊家 ‧ 攻略尋寶大挑戰
+        </h1>
+        <p class="text-slate-600 text-xs sm:text-sm mt-1">
+          精選 15 件同仁入圍神作亮點 ‧ 闖過 4 關解鎖「可互動網頁＆雜誌封面」咒語！
+        </p>
+        <div id="batchBadge" class="mt-2 inline-block text-[11px] px-2.5 py-0.5 rounded-md bg-teal-50 text-teal-800 border border-teal-200 font-medium">
+          活動梯次：1209_oct_treasure
+        </div>
+      </header>
+
+      <!-- SCREEN 1: 登機門首頁 -->
+      <section id="screenIntro" class="space-y-4 text-center">
+        <div class="bg-gradient-to-r from-teal-50 via-emerald-50 to-orange-50 border border-teal-200 rounded-2xl p-4 text-left space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-black text-teal-950">🗺️ 本次尋寶 4 大實戰關卡（取材自同仁真實入圍作品）：</span>
+            <span class="text-[11px] font-bold text-orange-800 bg-orange-100 px-2 py-0.5 rounded-full">12/14 18:00 投票截止</span>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+            <div class="bg-white p-2.5 rounded-xl border border-teal-100 shadow-sm">
+              <div class="font-bold text-teal-800">第 1 站｜釜山＆首爾親子慢活</div>
+              <div class="text-slate-500 text-[11px] mt-0.5">破解「長輩推車無障礙＋同區順遊」秘訣</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-teal-100 shadow-sm">
+              <div class="font-bold text-emerald-800">第 2 站｜濟州島＆沖繩跳島自駕</div>
+              <div class="text-slate-500 text-[11px] mt-0.5">破解「雨天室內備案＋海景預算分配」</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-teal-100 shadow-sm">
+              <div class="font-bold text-cyan-800">第 3 站｜北陸雪櫻＆新幹線制霸</div>
+              <div class="text-slate-500 text-[11px] mt-0.5">破解「日系雜誌拼貼封面＋跨城轉乘表」</div>
+            </div>
+            <div class="bg-white p-2.5 rounded-xl border border-teal-100 shadow-sm">
+              <div class="font-bold text-orange-800">第 4 站｜鹿港毛孩＆伸港海線一日遊</div>
+              <div class="text-slate-500 text-[11px] mt-0.5">破解「互動網頁地圖＋圖卡動態短片」</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 自動識別 -->
+        <div id="autoIdentifiedBox" class="hidden bg-emerald-50 p-4 rounded-2xl border border-emerald-300 text-left space-y-1 shadow-sm">
+          <div class="flex items-center justify-between text-xs font-bold text-emerald-800">
+            <span>🎫 尋寶登機證已自動核發</span>
+            <span class="text-[10px] bg-emerald-200/70 text-emerald-900 px-2 py-0.5 rounded">0 秒免輸入</span>
+          </div>
+          <p class="text-slate-900 text-sm font-bold" id="autoEmpIdDisplay">旅客姓名：載入中...</p>
+          <p class="text-[11px] text-slate-600">集滿 4 枚海關印章即可解鎖全套「高階旅遊網頁＆圖卡咒語」，並直達 10 月投票藝廊！</p>
+        </div>
+
+        <!-- 手動輸入備援 -->
+        <div id="manualInputBox" class="bg-white p-3.5 rounded-2xl border border-teal-200 shadow-sm space-y-2 text-left">
+          <label for="inputEmpId" class="block text-xs font-bold text-teal-950">
+            🎟️ 請輸入姓名、工號或公司英文帳號（核發專屬尋寶護照）：
+          </label>
+          <input type="text" id="inputEmpId" placeholder="例如：王大明 或 ming.wang" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-300 text-slate-900 text-xs sm:text-sm focus:outline-none focus:border-teal-600 focus:bg-white transition" />
+          <div class="flex items-center justify-between text-[11px] text-slate-500">
+            <span>※ 英文帳號填寫信箱前綴即可</span>
+            <span id="idError" class="hidden text-rose-600 font-bold">請先填寫姓名或工號！</span>
+          </div>
+        </div>
+
+        <button type="button" id="btnStart" class="w-full py-3.5 px-6 rounded-2xl font-black text-base text-white bg-gradient-to-r from-teal-600 via-emerald-600 to-orange-500 hover:opacity-95 shadow-lg shadow-teal-600/30 transition cursor-pointer">
+          出發尋寶！集章解鎖 15 件神作秘笈（約 40 秒）✈️
+        </button>
+      </section>
+
+      <!-- SCREEN 2: 4 站互動尋寶闖關 -->
+      <section id="screenGame" class="hidden space-y-4">
+        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3">
+          <div class="flex items-center justify-between text-xs font-bold text-slate-600 mb-2">
+            <span>🛂 尋寶集章護照進度</span>
+            <span id="scoreText" class="text-teal-700">已收集 0 / 4 枚印章</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2 text-center text-[11px] font-bold">
+            <div id="stamp0" class="stamp-dot border border-slate-300 bg-white text-slate-400 rounded-xl py-1.5 transition">① 釜山首爾</div>
+            <div id="stamp1" class="stamp-dot border border-slate-300 bg-white text-slate-400 rounded-xl py-1.5 transition">② 濟州沖繩</div>
+            <div id="stamp2" class="stamp-dot border border-slate-300 bg-white text-slate-400 rounded-xl py-1.5 transition">③ 日本北陸</div>
+            <div id="stamp3" class="stamp-dot border border-slate-300 bg-white text-slate-400 rounded-xl py-1.5 transition">④ 彰化鹿港</div>
+          </div>
+        </div>
+
+        <div class="bg-teal-50/90 border border-teal-200 rounded-2xl p-4 sm:p-5 space-y-2">
+          <div class="flex items-center justify-between">
+            <span id="stageTag" class="text-[11px] font-black px-2.5 py-0.5 rounded-full bg-teal-700 text-white">STOP 1 / 4</span>
+            <span id="stageRef" class="text-[11px] font-bold text-teal-900">靈感來源：入圍作品實戰</span>
+          </div>
+          <h2 id="stageTitle" class="text-base sm:text-lg font-black text-slate-900 leading-snug">關卡標題</h2>
+          <p id="stageScenario" class="text-xs sm:text-sm text-slate-700 leading-relaxed">情境描述</p>
+        </div>
+
+        <div id="choicesContainer" class="space-y-2.5"></div>
+
+        <div id="feedbackBox" class="hidden bg-emerald-50 border border-emerald-300 rounded-2xl p-4 space-y-2 text-xs sm:text-sm">
+          <div class="font-black text-emerald-900 flex items-center gap-1.5" id="feedbackHeader">
+            <span>🎉</span> 答對了！成功蓋下海關印章！
+          </div>
+          <p class="text-slate-700 leading-relaxed" id="feedbackDesc"></p>
+          <div class="bg-white border border-emerald-200 rounded-xl p-2.5 text-xs text-slate-800">
+            <span class="font-bold text-teal-700">🔑 獲得秘笈金鑰：</span><span id="feedbackKey"></span>
+          </div>
+          <button type="button" id="btnNextStage" class="w-full mt-2 py-2.5 px-4 rounded-xl font-black text-xs sm:text-sm text-white bg-teal-600 hover:bg-teal-500 transition cursor-pointer">
+            前往下一站尋寶 👉
+          </button>
+        </div>
+      </section>
+
+      <!-- SCREEN 3: 尋寶通關護照 ＆ 高階咒語寶箱 ＆ 投票引流 -->
+      <section id="screenResult" class="hidden space-y-5">
+        <div class="bg-gradient-to-br from-teal-50 via-white to-orange-50 border-2 border-teal-300 rounded-2xl p-5 text-center space-y-2.5 shadow-sm">
+          <div class="text-4xl">🏆</div>
+          <div class="inline-block text-xs font-black text-orange-800 bg-orange-100 border border-orange-300 px-3 py-0.5 rounded-full">
+            尋寶通關認證 ‧ 4 枚印章全制霸
+          </div>
+          <h2 class="text-xl sm:text-2xl font-black text-slate-900">
+            金牌旅遊鑑賞家 ‧ 靈感尋寶王
+          </h2>
+          <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+            太厲害了！你已掌握 10 月入圍作品的核心心法：<strong>「地理順遊防繞路 × 互動地圖網頁 × 日系雜誌視覺圖卡」</strong>。現在就去「AI 靈感藝廊」欣賞 15 件完整作品並投出你的神聖一票！
+          </p>
+          <div class="flex items-center justify-between text-[11px] text-teal-900 pt-2 border-t border-teal-100">
+            <span id="resOwnerBadge">護照持有人：-</span>
+            <span>投票截止：12/14 (一) 18:00</span>
+          </div>
+        </div>
+
+        <div class="bg-white border border-teal-200 rounded-2xl p-4 sm:p-5 space-y-3 shadow-sm">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+            <span class="text-xs sm:text-sm font-black text-teal-950">🧰 寶箱解鎖｜入圍神作同款「進階提示詞」</span>
+            <button type="button" id="btnCopyPrompt" class="text-xs bg-teal-600 hover:bg-teal-500 text-white px-3 py-1.5 rounded-lg font-bold shadow-sm transition cursor-pointer">
+              📋 <span id="copyBtnText">一鍵複製咒語</span>
+            </button>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5">
+            <button type="button" onclick="switchTab(0)" id="tab0" class="tab-btn active text-xs px-3 py-1.5 rounded-lg border border-slate-200 transition cursor-pointer">① 互動地圖網頁生成</button>
+            <button type="button" onclick="switchTab(1)" id="tab1" class="tab-btn text-xs px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 transition cursor-pointer">② 日系旅行雜誌封面</button>
+            <button type="button" onclick="switchTab(2)" id="tab2" class="tab-btn text-xs px-3 py-1.5 rounded-lg border border-slate-200 text-slate-600 transition cursor-pointer">③ 親子長輩無障礙表</button>
+          </div>
+
+          <div>
+            <div class="text-[11px] font-bold text-teal-700 mb-1" id="tabSubtitle">說明</div>
+            <pre id="resPromptBox" class="text-xs text-slate-800 font-mono bg-slate-50 p-3 rounded-xl border border-slate-200 whitespace-pre-wrap break-words leading-relaxed"></pre>
+          </div>
+        </div>
+
+        <div class="space-y-2.5">
+          <a id="btnVoteLink" href="https://ai-club-yfy10m.ai.studio/" target="_blank" class="block w-full text-center py-3.5 px-5 rounded-2xl font-black text-sm sm:text-base text-white bg-gradient-to-r from-orange-500 via-amber-500 to-teal-600 hover:opacity-95 shadow-lg shadow-orange-500/30 transition">
+            🗳️ 前往 10 月「AI 靈感藝廊」賞 15 件神作並投票 ↗
+          </a>
+          <a href="https://sites.google.com/view/yfy-ai-club" target="_blank" class="block w-full text-center py-2.5 px-4 rounded-xl font-bold text-xs text-rose-800 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition">
+            ✨ 順便去投稿 11 月「AI 生活儀式感」搶 500 元獎金 ↗
+          </a>
+        </div>
+
+        <button type="button" id="btnRestart" class="w-full text-center py-1.5 text-xs text-slate-500 hover:text-slate-800 cursor-pointer">
+          🔄 再玩一次尋寶挑戰
+        </button>
+      </section>
+
+      <footer class="pt-3 border-t border-slate-200 text-center text-[11px] text-slate-500">
+        AI CLUB 智造所 ‧ 10月「AI 智慧旅遊家」票選應援活動 ‧ 人資訓練培育組
+      </footer>
+    </div>
+  </main>
+
+  <script>
+    const CONFIG = {
+      GAS_ENDPOINT_URL: "https://script.google.com/macros/s/AKfycbw5qnLfoRebzDEdkuAEnGtEBFdMK7LtLtJc4kiFLF4ewzwUV2LnAjxohwBzej8ao_5g/exec",
+      VOTE_GALLERY_URL: "https://ai-club-yfy10m.ai.studio/"
+    };
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const rawUser = urlParams.get('user') || urlParams.get('id') || urlParams.get('emp_id') || "";
+    const rawName = urlParams.get('name') || urlParams.get('cname') || "";
+    const currentBatch = urlParams.get('batch') || "1209_oct_treasure";
+    const currentTopic = urlParams.get('topic') || "10月智慧旅遊尋寶大挑戰";
+
+    document.getElementById('batchBadge').innerText = "活動梯次：" + currentBatch;
+    document.getElementById('btnVoteLink').href = CONFIG.VOTE_GALLERY_URL;
+
+    let activeEmpId = rawUser.trim();
+    let activeEmpName = "";
+    if (rawName) {
+      try { activeEmpName = decodeURIComponent(rawName).trim(); } catch (e) { activeEmpName = rawName.trim(); }
+    }
+
+    if (activeEmpName || activeEmpId) {
+      document.getElementById('autoIdentifiedBox').classList.remove('hidden');
+      document.getElementById('manualInputBox').classList.add('hidden');
+      document.getElementById('autoEmpIdDisplay').innerHTML = '旅客姓名：<span class="text-teal-700 font-black text-base">' + (activeEmpName || activeEmpId) + '</span>';
+    }
+
+    function getDisplayName() {
+      return activeEmpName || activeEmpId || "尋寶旅人夥伴";
+    }
+
+    function logToGoogleSheet(actionEvent, detail) {
+      if (!CONFIG.GAS_ENDPOINT_URL) return;
+      const trackingUrl = CONFIG.GAS_ENDPOINT_URL +
+        "?batch=" + encodeURIComponent(currentBatch) +
+        "&topic=" + encodeURIComponent(currentTopic) +
+        "&action=" + encodeURIComponent(actionEvent) +
+        "&detail=" + encodeURIComponent(detail) +
+        "&user=" + encodeURIComponent(activeEmpId || "訪客") +
+        "&name=" + encodeURIComponent(activeEmpName || "");
+      try { fetch(trackingUrl, { mode: 'no-cors' }); } catch (err) { const img = new Image(); img.src = trackingUrl; }
+    }
+
+    window.addEventListener('DOMContentLoaded', function() {
+      logToGoogleSheet("開啟10月尋寶遊戲", "進入首頁");
+    });
+
+    const stages = [
+      {
+        tag: "第 1 站 / 共 4 站",
+        ref: "取材自：韓國釜山＆首爾 5 天親子慢活作品",
+        title: "帶長輩與小孩出國，如何讓 AI 排出「不折返、少走路」的完美動線？",
+        scenario: "入圍同仁分享：過去規劃 5 天 4 夜家庭旅遊常把景點排太滿、地鐵轉乘走到腿軟。請問在指令中加入哪個關鍵設定最有效？",
+        options: [
+          { text: "A. 設定「每日景點不超過 2 個、同區域順向漫遊、優先標註無障礙電梯出口」", correct: true },
+          { text: "B. 請 AI 把所有網路排隊名店全部塞進同一天，越密集越划算", correct: false }
+        ],
+        explanation: "入圍作品《韓國首爾 5天4夜親子慢活之旅》與《釜山深度慢活誌》正是透過限制每日景點數、同區深度漫遊，並加上「長輩電梯與計程車備案」，讓準備時間縮短超過 80%！",
+        key: "【動線協同＋無障礙條件鎖定】"
+      },
+      {
+        tag: "第 2 站 / 共 4 站",
+        ref: "取材自：濟州島＆沖繩 6 天跳島自駕作品",
+        title: "海島自駕突然遇上大雨，如何讓 AI 瞬間化身「私人旅遊管家」救場？",
+        scenario: "在濟州島或沖繩規劃自駕跳島時，天氣變化大且餐廳常需排隊。入圍同仁是怎麼運用 Gemini 解決這個痛點的？",
+        options: [
+          { text: "A. 預先要求 AI 針對每個區域附上「雨天室內備案（如博物館/觀光工廠）」與在地預約提醒", correct: true },
+          { text: "B. 到了當地再隨便打開地圖碰運氣找店吃", correct: false }
+        ],
+        explanation: "《濟州島 5天4夜順遊大冒險》與《宜蘭礁溪親子慢活》都在行程表內建「雨天室內備案（如濟州民俗自然史博物館、潭酵天地）」，臨時變天也能優雅轉場！",
+        key: "【Plan B 室內備案＋預估花費比例分配】"
+      },
+      {
+        tag: "第 3 站 / 共 4 站",
+        ref: "取材自：日本中部北陸賞雪櫻＆東海道新幹線作品",
+        title: "想把密密麻麻的 6 天交通時刻表，變成一眼看懂的「日系旅行雜誌封面」？",
+        scenario: "規劃日本立山黑部或新幹線 34 處制霸行程時，文字資訊超多！入圍同仁如何用 AI 做出吸睛又實用的旅遊手冊？",
+        options: [
+          { text: "A. 先用 Gemini 整理分段交通與行李寄送時間表，再下生圖指令生成「日系旅行雜誌拼貼手繪地圖」", correct: true },
+          { text: "B. 直接把 30 頁純文字複製貼上到聊天室", correct: false }
+        ],
+        explanation: "《2026 春季賞雪櫻日本北陸 6天5夜》與《Pikmin Bloom × 東海道新幹線》先用 AI 梳理車站寄行李與列車班次，再生成手繪動線全景圖，長輩與旅伴一秒看懂！",
+        key: "【先結構化表格、再轉視覺化雜誌手繪圖】"
+      },
+      {
+        tag: "第 4 站 / 共 4 站",
+        ref: "取材自：彰化鹿港一人一狗＆伸港海線一日遊作品",
+        title: "除了靜態 DM 圖卡，AI 還能幫旅遊攻略做出什麼「黑科技」功能？",
+        scenario: "在彰化鹿港與伸港海線作品中，作者只花 10 多分鐘就讓旅遊攻略變得像專屬 App 一樣好用，她讓 AI 產出了什麼？",
+        options: [
+          { text: "A. 產出「可點擊定位導航的互動式 HTML 網頁」＋「圖卡動態短片」", correct: true },
+          { text: "B. 只能產出黑白純文字記事本檔案", correct: false }
+        ],
+        explanation: "《鹿港一人一狗慢遊一日》與《伸港慢慢玩》直接用 AI 生成單頁互動 HTML 網頁，支援手機定位計算距離、一鍵開啟 Google Maps 導航與評論，實用度爆表！",
+        key: "【一鍵生成互動式 Google Maps 導航網頁】"
+      }
+    ];
+
+    const treasurePrompts = [
+      {
+        title: "【神作同款① 互動式旅遊網頁生成咒語】",
+        subtitle: "免寫程式！把行程變成支援手機定位與 Google Maps 導航的專屬網頁",
+        text: "「請擔任前端網頁設計師與資深導遊。請將以下【旅遊城市與天數】行程設計成一個精緻的單頁式互動 HTML 網頁（使用 Tailwind CSS，行動裝置優先排版）：\n1. 包含『行程概覽摘要卡』與『預算分配比例圖』。\n2. 每日行程卡片需附上『景點亮點標籤』、『在地必吃推薦』以及『一鍵開啟 Google Maps 導航』按鈕。\n3. 加入『使用目前位置』按鈕（Geolocation API），方便旅途中隨時查看距離各景點多遠。」"
+      },
+      {
+        title: "【神作同款② 日系旅行生活誌封面圖卡咒語】",
+        subtitle: "入圍者私藏！打造文青手繪拼貼風旅遊 DM（繁體中文完美呈現）",
+        text: "「請以【目的地名稱，例如：日本北陸春季賞雪櫻 6天5夜】為主題，設計一張充滿日本生活美學的高質感旅遊雜誌封面圖卡（直式 4:5 比例）。\n運用不規則照片拼貼、手繪路線箭頭、透明膠帶、郵票與復古印章元素；主視覺呈現【核心風景與美食】，色彩以米白、燕麥色、淺咖啡與霧藍色為主。請確保圖中所有標題與路線文字皆為清晰正確的『繁體中文』。」"
+      },
+      {
+        title: "【神作同款③ 親子／長輩無障礙慢活行程表咒語】",
+        subtitle: "解決選擇障礙！自動避開繞路並內建雨天備案與花費比例",
+        text: "「請擔任貼心的家庭旅遊規劃師。成員為【2大2小／含60歲長輩】，前往【目的地】共【天數】天，預算每人【金額】元。\n請遵守以下原則輸出 Markdown 表格：\n1. 每日景點不超過 2 個，依地理位置順向排列、絕不走回頭路。\n2. 標註『無障礙電梯／推車友善度』與『建議停留時間』。\n3. 每個區域額外附上 1 個『雨天室內備案』與『預估花費分配比例（住宿/餐飲/交通/門票）』。」"
+      }
+    ];
+
+    let currentStage = 0;
+    let answeredCurrent = false;
+    let activeTab = 0;
+
+    document.getElementById('btnStart').addEventListener('click', function() {
+      if (!activeEmpName && !activeEmpId) {
+        const val = document.getElementById('inputEmpId').value.trim();
+        if (!val) {
+          document.getElementById('idError').classList.remove('hidden');
+          return;
+        }
+        document.getElementById('idError').classList.add('hidden');
+        if (/^\d+$/.test(val)) { activeEmpId = val; } else { activeEmpName = val; }
+      }
+      logToGoogleSheet("開始10月尋寶闖關", getDisplayName());
+      document.getElementById('screenIntro').classList.add('hidden');
+      document.getElementById('screenGame').classList.remove('hidden');
+      renderStage();
+    });
+
+    function renderStage() {
+      answeredCurrent = false;
+      const s = stages[currentStage];
+      document.getElementById('stageTag').innerText = s.tag;
+      document.getElementById('stageRef').innerText = s.ref;
+      document.getElementById('stageTitle').innerText = s.title;
+      document.getElementById('stageScenario').innerText = s.scenario;
+      document.getElementById('feedbackBox').classList.add('hidden');
+
+      const container = document.getElementById('choicesContainer');
+      container.innerHTML = "";
+      s.options.forEach(function(opt) {
+        const btn = document.createElement('button');
+        btn.type = "button";
+        btn.className = "choice-card w-full text-left p-3.5 sm:p-4 rounded-2xl bg-white border-2 border-slate-200 text-slate-800 text-xs sm:text-sm font-bold flex items-center justify-between shadow-sm cursor-pointer";
+        btn.innerHTML = '<span>' + opt.text + '</span><span class="text-teal-700 ml-2 shrink-0">選擇 ➔</span>';
+        btn.onclick = function() { handleChoice(opt.correct, btn); };
+        container.appendChild(btn);
+      });
+    }
+
+    function handleChoice(isCorrect, btnEl) {
+      if (answeredCurrent) return;
+      const s = stages[currentStage];
+      if (!isCorrect) {
+        btnEl.classList.remove('border-slate-200');
+        btnEl.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-800');
+        btnEl.querySelector('span:last-child').innerText = "再想想看 💡";
+        return;
+      }
+      answeredCurrent = true;
+      btnEl.classList.remove('border-slate-200');
+      btnEl.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-900');
+      btnEl.querySelector('span:last-child').innerText = "✓ 正確";
+
+      document.getElementById('stamp' + currentStage).classList.add('collected');
+      document.getElementById('scoreText').innerText = "已收集 " + (currentStage + 1) + " / 4 枚印章";
+
+      document.getElementById('feedbackDesc').innerText = s.explanation;
+      document.getElementById('feedbackKey').innerText = s.key;
+      const nextBtn = document.getElementById('btnNextStage');
+      nextBtn.innerText = currentStage < stages.length - 1 ? "蓋章成功！前往下一站 👉" : "4 枚印章集滿！開啟神作咒語寶箱 🎉";
+      document.getElementById('feedbackBox').classList.remove('hidden');
+    }
+
+    document.getElementById('btnNextStage').addEventListener('click', function() {
+      currentStage++;
+      if (currentStage < stages.length) {
+        renderStage();
+      } else {
+        showFinalResult();
+      }
+    });
+
+    function showFinalResult() {
+      document.getElementById('screenGame').classList.add('hidden');
+      document.getElementById('screenResult').classList.remove('hidden');
+      document.getElementById('resOwnerBadge').innerText = "護照持有人：" + getDisplayName();
+      switchTab(0);
+      try { confetti({ particleCount: 80, spread: 85, origin: { y: 0.6 } }); } catch (e) {}
+      logToGoogleSheet("完成10月尋寶通關", "解鎖3組高階旅遊咒語");
+    }
+
+    window.switchTab = function(idx) {
+      activeTab = idx;
+      [0, 1, 2].forEach(function(i) {
+        const b = document.getElementById('tab' + i);
+        if (i === idx) { b.classList.add('active'); b.classList.remove('text-slate-600'); }
+        else { b.classList.remove('active'); b.classList.add('text-slate-600'); }
+      });
+      document.getElementById('tabSubtitle').innerText = treasurePrompts[idx].title + " — " + treasurePrompts[idx].subtitle;
+      document.getElementById('resPromptBox').innerText = treasurePrompts[idx].text;
+    };
+
+    document.getElementById('btnCopyPrompt').addEventListener('click', function() {
+      const text = document.getElementById('resPromptBox').innerText;
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      document.getElementById('copyBtnText').innerText = "已複製咒語！";
+      setTimeout(function() { document.getElementById('copyBtnText').innerText = "一鍵複製咒語"; }, 2000);
+      logToGoogleSheet("複製10月尋寶高階咒語", "錦囊" + (activeTab + 1));
+    });
+
+    document.getElementById('btnVoteLink').addEventListener('click', function() {
+      logToGoogleSheet("點擊前往10月投票藝廊", "從尋寶遊戲導流投票");
+    });
+
+    document.getElementById('btnRestart').addEventListener('click', function() {
+      currentStage = 0;
+      [0, 1, 2, 3].forEach(function(i) { document.getElementById('stamp' + i).classList.remove('collected'); });
+      document.getElementById('scoreText').innerText = "已收集 0 / 4 枚印章";
+      document.getElementById('screenResult').classList.add('hidden');
+      document.getElementById('screenGame').classList.remove('hidden');
+      renderStage();
+    });
+  </script>
+</body>
+</html>
